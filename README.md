@@ -76,3 +76,18 @@ verified screenshots from that set.
 
 `--simulation-only` runs the measurements without the graphics client.
 Its results are provisional and excluded from screenshot export.
+
+## Capture again from a verified save
+
+With the renderer and Factorio client installed, pass the task subdirectory
+of a successful run. The script loads a copy of its saved game:
+
+```sh
+uv run --locked python scripts/render_saved.py <verified-task-directory>
+```
+
+Pass `--client /path/to/bin/x64/factorio` to use an existing installation.
+The script uses the local lab server and stops it when the replay ends.
+It writes the new PNGs, frame metadata, and source save hash to a new
+`replays/capture-*/` directory inside the task directory. The verified
+save, measurements, and original screenshots remain intact.
