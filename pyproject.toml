@@ -5,9 +5,9 @@ build-backend = "hatchling.build"
 [project]
 name = "fle-factory-generator"
 version = "0.1.0"
-description = "Factorio blueprint candidates for FLE Lab-Play"
+description = "Measured Factorio factories and native screenshot evidence for FLE Lab-Play"
 requires-python = ">=3.12,<3.13"
-dependencies = ["factorio-draftsman==3.2.0"]
+dependencies = ["pillow==11.3.0", "factorio-rcon-py==1.2.1", "factorio-draftsman==3.2.0", "factorio-learning-environment==0.4.8"]
 
 [project.scripts]
 fle-factory = "fle_factory.cli:main"
@@ -15,11 +15,15 @@ fle-factory = "fle_factory.cli:main"
 [dependency-groups]
 dev = ["pytest==8.4.2", "ruff==0.14.5"]
 
+[tool.uv.sources]
+factorio-learning-environment = { path = ".runtime/fle" }
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/fle_factory"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integration: requires an isolated Factorio server", "graphics: requires licensed Factorio client and Xvfb"]
 
 [tool.ruff]
 target-version = "py312"

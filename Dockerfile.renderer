@@ -1,0 +1,7 @@
+FROM ubuntu:22.04@sha256:4f838adc7181d9039ac795a7d0aba05a9bd9ecd480d294483169c5def983b64d
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    xvfb xauth libgl1 libgl1-mesa-dri libegl1 libx11-6 libxrandr2 libxcursor1 \
+    libxinerama1 libxi6 libasound2 libpulse0 libxrender1 libstdc++6 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV LIBGL_ALWAYS_SOFTWARE=1
+ENTRYPOINT ["xvfb-run", "-a", "-s", "-screen 0 2560x1440x24 -nolisten tcp"]

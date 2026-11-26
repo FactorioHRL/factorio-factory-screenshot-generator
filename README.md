@@ -12,7 +12,8 @@ From the repository root, run:
 
 ```sh
 python3.12 scripts/bootstrap.py
-LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)" docker compose up -d server
+export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
+docker compose up -d server
 docker compose logs -f server
 ```
 
@@ -46,3 +47,32 @@ destination from `artifacts/generated/`.
 Each candidate includes a blueprint string and its planned inputs. The
 generation report records successes and failures.
 Throughput still needs to be measured in the game.
+
+## Validate a factory and capture a screenshot
+
+Start the lab server and sync the Python dependencies as shown above. Then
+build the Xvfb/Mesa renderer and install the full Linux x64 Factorio 2.0.73
+client from your [Factorio account](https://www.factorio.com/download/archive/2.0.73):
+
+```sh
+uv run --locked python scripts/setup_renderer.py
+uv run --locked python scripts/install_client.py ~/Downloads/factorio_linux_2.0.73.tar.xz
+uv run --locked fle-factory doctor
+uv run --locked fle-factory run --task iron_gear_wheel_throughput --mode controlled --run-id example
+```
+
+Use `--client /path/to/bin/x64/factorio` with an existing installation. In
+`controlled` mode the runner supplies raw materials and builds the production
+chain in the game. In `extraction` mode it connects the factory to resource
+sites on the map. The runner measures three consecutive 60-second windows of
+game time after a two-minute warm-up and runs the pinned FLE verifier.
+
+A successful run writes a native 2560×1440 PNG, a blueprint, a game save,
+and measurement metadata under `artifacts/`. The command prints the run
+directory. Use it with `fle-factory report <run-directory>` or
+`fle-factory export <run-directory> <destination>`. Both commands return a
+nonzero status for an incomplete set of tasks. The export still copies
+verified screenshots from that set.
+
+`--simulation-only` runs the measurements without the graphics client.
+Its results are provisional and excluded from screenshot export.

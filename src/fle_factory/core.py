@@ -15,6 +15,10 @@ class PipelineError(RuntimeError):
     pass
 
 
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def fingerprint(value) -> str:
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
@@ -38,6 +42,29 @@ class Task:
     @property
     def rate(self):
         return self.quota / self.window_seconds
+
+    def to_dict(self):
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class Box:
+    left: float
+    top: float
+    right: float
+    bottom: float
+
+    @property
+    def width(self):
+        return max(self.right - self.left, 1)
+
+    @property
+    def height(self):
+        return max(self.bottom - self.top, 1)
+
+    @property
+    def center(self):
+        return {"x": (self.left + self.right) / 2, "y": (self.top + self.bottom) / 2}
 
     def to_dict(self):
         return asdict(self)
