@@ -1,0 +1,36 @@
+name: fle-factory-generator
+services:
+  server:
+    image: factoriotools/factorio:2.0.73@sha256:6471fbfb7eab3abf55bb53fed632606ecf17bf930891bccddff724afab9ed94c
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    entrypoint: []
+    working_dir: /workspace/.runtime/server
+    command:
+      - /opt/factorio/bin/x64/factorio
+      - --config
+      - /workspace/config/server.ini
+      - --start-server-load-scenario
+      - default_lab_scenario
+      - --server-settings
+      - /workspace/config/server-settings.json
+      - --map-gen-settings
+      - /workspace/.runtime/fle/fle/cluster/config/map-gen-settings.json
+      - --map-settings
+      - /workspace/.runtime/fle/fle/cluster/config/map-settings.json
+      - --map-gen-seed
+      - "44340"
+      - --mod-directory
+      - /workspace/.runtime/server/mods
+      - --rcon-port
+      - "27015"
+      - --rcon-password
+      - factorio
+      - --port
+      - "34197"
+    ports:
+      - "127.0.0.1:27115:27015/tcp"
+      - "127.0.0.1:34297:34197/udp"
+    volumes:
+      - .:/workspace
+      - ./.runtime/fle/fle/cluster/scenarios:/workspace/.runtime/server/scenarios:ro
+    stop_grace_period: 20s
