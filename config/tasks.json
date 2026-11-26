@@ -1,0 +1,146 @@
+[
+  {
+    "product": "advanced-circuit",
+    "quota": 16,
+    "task_id": "advanced_circuit_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "automation-science-pack",
+    "quota": 16,
+    "task_id": "automation_science_pack_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "battery",
+    "quota": 16,
+    "task_id": "battery_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "chemical-science-pack",
+    "quota": 16,
+    "task_id": "chemical_science_pack_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "crude-oil",
+    "quota": 250,
+    "task_id": "crude_oil_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "electronic-circuit",
+    "quota": 16,
+    "task_id": "electronic_circuit_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "engine-unit",
+    "quota": 16,
+    "task_id": "engine_unit_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "inserter",
+    "quota": 16,
+    "task_id": "inserter_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "iron-gear-wheel",
+    "quota": 16,
+    "task_id": "iron_gear_wheel_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "iron-ore",
+    "quota": 16,
+    "task_id": "iron_ore_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "iron-plate",
+    "quota": 16,
+    "task_id": "iron_plate_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "logistic-science-pack",
+    "quota": 16,
+    "task_id": "logistics_science_pack_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "low-density-structure",
+    "quota": 16,
+    "task_id": "low_density_structure_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "military-science-pack",
+    "quota": 16,
+    "task_id": "military_science_pack_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "petroleum-gas",
+    "quota": 250,
+    "task_id": "petroleum_gas_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "piercing-rounds-magazine",
+    "quota": 16,
+    "task_id": "piercing_round_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "plastic-bar",
+    "quota": 16,
+    "task_id": "plastic_bar_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "processing-unit",
+    "quota": 16,
+    "task_id": "processing_unit_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "production-science-pack",
+    "quota": 16,
+    "task_id": "production_science_pack_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "steel-plate",
+    "quota": 16,
+    "task_id": "steel_plate_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "stone-wall",
+    "quota": 16,
+    "task_id": "stone_wall_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "sulfuric-acid",
+    "quota": 250,
+    "task_id": "sufuric_acid_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "sulfur",
+    "quota": 16,
+    "task_id": "sulfur_throughput",
+    "window_seconds": 60
+  },
+  {
+    "product": "utility-science-pack",
+    "quota": 16,
+    "task_id": "utility_science_pack_throughput",
+    "window_seconds": 60
+  }
+]
